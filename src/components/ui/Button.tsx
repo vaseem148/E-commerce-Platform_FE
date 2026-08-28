@@ -37,7 +37,7 @@ const variants: Record<ButtonVariant, string> = {
     'border border-border bg-transparent text-text hover:border-brand/60 hover:bg-brand/5 hover:text-brand',
   ghost: 'bg-transparent text-muted hover:bg-surface-2 hover:text-text',
   danger: 'bg-danger text-white shadow-soft hover:brightness-110 hover:shadow-lift',
-  accent: 'bg-accent text-[rgb(28,20,0)] shadow-soft hover:brightness-105 hover:shadow-lift',
+  accent: 'bg-accent text-on-accent shadow-soft hover:brightness-105 hover:shadow-lift',
 };
 
 const sizes: Record<ButtonSize, string> = {

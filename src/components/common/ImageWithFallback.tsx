@@ -1,7 +1,8 @@
 import { useEffect, useState, type ImgHTMLAttributes, type SyntheticEvent } from 'react';
 import { cn, IMAGE_FALLBACK } from '@/lib/utils';
 
-export interface ImageWithFallbackProps extends ImgHTMLAttributes<HTMLImageElement> {
+export interface ImageWithFallbackProps
+  extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> {
   src: string | undefined | null;
   alt: string;
   /** Wrapper classes; the <img> itself fills the wrapper. */

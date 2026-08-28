@@ -21,6 +21,7 @@ export default {
         brand: channel('--brand'),
         'brand-2': channel('--brand-2'),
         accent: channel('--accent'),
+        'on-accent': channel('--on-accent'),
         success: channel('--success'),
         danger: channel('--danger'),
         warning: channel('--warning'),

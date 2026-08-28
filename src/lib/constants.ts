@@ -166,7 +166,15 @@ export const FREE_SHIPPING_THRESHOLD = 999;
 export const SHIPPING_FEE = 49;
 export const TAX_RATE = 0.05;
 
+/** Shopper-facing urgency badge ("Only N left") on PDP, cart and wishlist. */
 export const LOW_STOCK_THRESHOLD = 10;
+
+/**
+ * Restock threshold used by the admin dashboard's Low stock panel. Mirrors
+ * `LOW_STOCK_THRESHOLD` in the backend's app/services/analytics.py, which is
+ * what actually selects the rows returned in `AdminStats.low_stock`.
+ */
+export const RESTOCK_THRESHOLD = 5;
 
 /* ------------------------------------------------------------------ */
 /* Charts                                                              */
