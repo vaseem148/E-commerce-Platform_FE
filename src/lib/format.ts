@@ -40,15 +40,26 @@ export function formatCompactPrice(value: number | null | undefined): string {
   return `Rs. ${formatCompact(value)}`;
 }
 
-function toDate(input: string | number | Date | null | undefined): Date | null {
+/** An ISO datetime with no trailing "Z" or "+05:30" style offset. */
+const NAIVE_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/;
+
+/**
+ * Parse a date coming from the API. The backend stores UTC and serialises it
+ * without an offset, which `new Date()` would read as local time - 5h30m off
+ * for shoppers in India. Returns null for empty or unparseable input.
+ */
+export function parseApiDate(input: string | number | Date | null | undefined): Date | null {
   if (input === null || input === undefined || input === '') return null;
-  const date = input instanceof Date ? input : new Date(input);
+  if (input instanceof Date) return Number.isNaN(input.getTime()) ? null : input;
+
+  const value = typeof input === 'string' && NAIVE_DATETIME.test(input) ? `${input}Z` : input;
+  const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
 /** "12 Aug 2025" */
 export function formatDate(input: string | number | Date | null | undefined): string {
-  const date = toDate(input);
+  const date = parseApiDate(input);
   if (!date) return '--';
   return new Intl.DateTimeFormat('en-IN', {
     day: '2-digit',
@@ -59,7 +70,7 @@ export function formatDate(input: string | number | Date | null | undefined): st
 
 /** "12 Aug 2025, 4:30 pm" */
 export function formatDateTime(input: string | number | Date | null | undefined): string {
-  const date = toDate(input);
+  const date = parseApiDate(input);
   if (!date) return '--';
   return new Intl.DateTimeFormat('en-IN', {
     day: '2-digit',
@@ -73,7 +84,7 @@ export function formatDateTime(input: string | number | Date | null | undefined)
 
 /** Short axis label: "12 Aug" */
 export function formatDayMonth(input: string | number | Date | null | undefined): string {
-  const date = toDate(input);
+  const date = parseApiDate(input);
   if (!date) return '--';
   return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' }).format(date);
 }
@@ -89,7 +100,7 @@ const RELATIVE_UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
 
 /** "3 days ago" / "in 2 hours" */
 export function formatRelative(input: string | number | Date | null | undefined): string {
-  const date = toDate(input);
+  const date = parseApiDate(input);
   if (!date) return '--';
   const diff = date.getTime() - Date.now();
   const abs = Math.abs(diff);
