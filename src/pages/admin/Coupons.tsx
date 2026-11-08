@@ -22,7 +22,7 @@ import { ConfirmDialog } from '@/components/admin/manage/ConfirmDialog';
 import { CouponModal } from '@/components/admin/manage/CouponModal';
 import { api, getErrorMessage } from '@/lib/api';
 import { ADMIN_PAGE_SIZE } from '@/lib/constants';
-import { formatDate, formatNumber, formatPrice } from '@/lib/format';
+import { formatDate, formatNumber, formatPrice, parseApiDate } from '@/lib/format';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
 import type { Coupon, CouponInput } from '@/types';
@@ -30,9 +30,8 @@ import type { Coupon, CouponInput } from '@/types';
 const COUPONS_KEY = ['admin', 'coupons'] as const;
 
 function isExpired(coupon: Coupon): boolean {
-  if (!coupon.expires_at) return false;
-  const expiry = new Date(coupon.expires_at).getTime();
-  return Number.isFinite(expiry) && expiry < Date.now();
+  const expiry = parseApiDate(coupon.expires_at);
+  return expiry !== null && expiry.getTime() < Date.now();
 }
 
 function discountLabel(coupon: Coupon): string {

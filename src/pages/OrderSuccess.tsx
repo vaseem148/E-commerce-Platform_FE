@@ -28,15 +28,13 @@ import { AddressCard } from '@/components/checkout/AddressCard';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
 import { api } from '@/lib/api';
 import { PAYMENT_METHOD_MAP, PAYMENT_STATUS_LABELS } from '@/lib/constants';
-import { formatDate, formatDateTime, formatPrice } from '@/lib/format';
+import { formatDate, formatDateTime, formatPrice, parseApiDate } from '@/lib/format';
 import type { Order } from '@/types';
 
 const DELIVERY_DAYS = 5;
 
 function deliveryEstimate(createdAt: string): Date {
-  const date = new Date(createdAt);
-  const base = Number.isNaN(date.getTime()) ? new Date() : date;
-  const estimate = new Date(base);
+  const estimate = new Date(parseApiDate(createdAt) ?? new Date());
   estimate.setDate(estimate.getDate() + DELIVERY_DAYS);
   return estimate;
 }

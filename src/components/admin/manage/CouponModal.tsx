@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { Button, Input, Modal, Select, Switch } from '@/components/ui';
-import { formatPrice } from '@/lib/format';
+import { formatPrice, parseApiDate } from '@/lib/format';
 import type { Coupon, CouponInput, CouponType } from '@/types';
 
 export interface CouponModalProps {
@@ -50,9 +50,8 @@ function pad(value: number): string {
 
 /** ISO datetime -> the yyyy-mm-dd a date input expects. */
 function toDateInput(value: string | null): string {
-  if (!value) return '';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
+  const date = parseApiDate(value);
+  if (!date) return '';
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
