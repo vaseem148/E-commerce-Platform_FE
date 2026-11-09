@@ -27,14 +27,14 @@ export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-/** URL-friendly slug. */
+/** URL-friendly slug, following the same rules as the backend's slugify(). */
 export function slugify(value: string): string {
   return value
+    .normalize('NFKD')
+    .replace(/[^\x00-\x7f]/g, '')
     .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-');
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 /** Percent change from `previous` to `current`, guarding division by zero. */
