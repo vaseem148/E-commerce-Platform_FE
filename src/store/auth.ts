@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { isAxiosError } from 'axios';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { api, registerUnauthorizedHandler, setAuthToken } from '@/lib/api';
 import { AUTH_STORAGE_KEY } from '@/lib/constants';
@@ -14,6 +15,13 @@ interface AuthState {
   logout: () => void;
   setUser: (user: User | null) => void;
   hydrate: () => Promise<void>;
+}
+
+/** True only when the API itself refused the token. */
+function isSessionRejected(error: unknown): boolean {
+  if (!isAxiosError(error)) return false;
+  const status = error.response?.status;
+  return status === 401 || status === 403;
 }
 
 /** localStorage wrapper that never throws (private mode, quota, SSR). */
@@ -87,7 +95,8 @@ export const useAuthStore = create<AuthState>()(
 
       /**
        * Push the persisted token into the axios instance and revalidate the
-       * session against /auth/me. A rejected token is dropped silently.
+       * session against /auth/me. A rejected token is dropped silently; a
+       * network failure or server error keeps the shopper signed in.
        */
       hydrate: async () => {
         const token = get().token;
@@ -101,7 +110,8 @@ export const useAuthStore = create<AuthState>()(
         try {
           const { data } = await api.get<User>('/auth/me');
           set({ user: data, isAuthenticated: true, isAdmin: data.role === 'admin' });
-        } catch {
+        } catch (error) {
+          if (!isSessionRejected(error)) return;
           setAuthToken(null);
           set({ user: null, token: null, isAuthenticated: false, isAdmin: false });
         }
