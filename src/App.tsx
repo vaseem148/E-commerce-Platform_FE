@@ -1,10 +1,11 @@
 import { Suspense, lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { AdminLayout } from '@/components/layout/AdminLayout';
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute';
 import { AdminRoute } from '@/components/layout/AdminRoute';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
+import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { LoadingScreen } from '@/components/common/LoadingScreen';
 
 /* Storefront */
@@ -32,53 +33,57 @@ const Customers = lazy(() => import('@/pages/admin/Customers'));
 const Coupons = lazy(() => import('@/pages/admin/Coupons'));
 
 export function App() {
+  const { pathname } = useLocation();
+
   return (
     <>
       <ScrollToTop />
 
-      <Suspense fallback={<LoadingScreen />}>
-        <Routes>
-          {/* Storefront */}
-          <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/shop/:categorySlug" element={<Shop />} />
-            <Route path="/product/:slug" element={<ProductDetail />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+      <ErrorBoundary resetKey={pathname}>
+        <Suspense fallback={<LoadingScreen />}>
+          <Routes>
+            {/* Storefront */}
+            <Route element={<Layout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/shop" element={<Shop />} />
+              <Route path="/shop/:categorySlug" element={<Shop />} />
+              <Route path="/product/:slug" element={<ProductDetail />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
 
-            <Route element={<ProtectedRoute />}>
-              <Route path="/wishlist" element={<Wishlist />} />
-              <Route path="/checkout" element={<Checkout />} />
-              <Route path="/order-success/:orderNumber" element={<OrderSuccess />} />
-              <Route path="/orders" element={<Orders />} />
-              <Route path="/orders/:orderNumber" element={<OrderDetail />} />
-              <Route path="/account" element={<Account />} />
+              <Route element={<ProtectedRoute />}>
+                <Route path="/wishlist" element={<Wishlist />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/order-success/:orderNumber" element={<OrderSuccess />} />
+                <Route path="/orders" element={<Orders />} />
+                <Route path="/orders/:orderNumber" element={<OrderDetail />} />
+                <Route path="/account" element={<Account />} />
+              </Route>
+
+              <Route path="*" element={<NotFound />} />
             </Route>
 
-            <Route path="*" element={<NotFound />} />
-          </Route>
-
-          {/* Admin */}
-          <Route
-            element={
-              <AdminRoute>
-                <AdminLayout />
-              </AdminRoute>
-            }
-          >
-            <Route path="/admin" element={<Dashboard />} />
-            <Route path="/admin/products" element={<AdminProducts />} />
-            <Route path="/admin/products/new" element={<ProductForm />} />
-            <Route path="/admin/products/:id/edit" element={<ProductForm />} />
-            <Route path="/admin/orders" element={<AdminOrders />} />
-            <Route path="/admin/orders/:orderNumber" element={<AdminOrderDetail />} />
-            <Route path="/admin/customers" element={<Customers />} />
-            <Route path="/admin/coupons" element={<Coupons />} />
-          </Route>
-        </Routes>
-      </Suspense>
+            {/* Admin */}
+            <Route
+              element={
+                <AdminRoute>
+                  <AdminLayout />
+                </AdminRoute>
+              }
+            >
+              <Route path="/admin" element={<Dashboard />} />
+              <Route path="/admin/products" element={<AdminProducts />} />
+              <Route path="/admin/products/new" element={<ProductForm />} />
+              <Route path="/admin/products/:id/edit" element={<ProductForm />} />
+              <Route path="/admin/orders" element={<AdminOrders />} />
+              <Route path="/admin/orders/:orderNumber" element={<AdminOrderDetail />} />
+              <Route path="/admin/customers" element={<Customers />} />
+              <Route path="/admin/coupons" element={<Coupons />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
     </>
   );
 }
