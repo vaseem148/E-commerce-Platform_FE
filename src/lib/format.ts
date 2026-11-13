@@ -116,8 +116,10 @@ export function formatRelative(input: string | number | Date | null | undefined)
 /** Signed percentage for delta chips: "+12.4%" */
 export function formatDelta(value: number | null | undefined): string {
   const amount = typeof value === 'number' && Number.isFinite(value) ? value : 0;
-  const sign = amount > 0 ? '+' : '';
-  return `${sign}${amount.toFixed(1)}%`;
+  // Round first so the sign describes what is shown: never "-0.0%" or "+0.0%".
+  const rounded = Math.round(amount * 10) / 10;
+  const sign = rounded > 0 ? '+' : '';
+  return `${sign}${(rounded || 0).toFixed(1)}%`;
 }
 
 /** "4.3" - one decimal, used next to star ratings. */
