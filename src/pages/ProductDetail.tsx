@@ -4,7 +4,7 @@ import { isAxiosError } from 'axios';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
 import { ArrowLeft, PackageOpen } from 'lucide-react';
-import { APP_NAME } from '@/lib/constants';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useProduct } from '@/hooks/useProducts';
 import { useAddToCart } from '@/hooks/useCart';
 import { useToggleWishlist, useWishlistIds } from '@/hooks/useWishlist';
@@ -53,14 +53,7 @@ export function ProductDetailPage() {
     setTab('description');
   }, [slug]);
 
-  useEffect(() => {
-    if (!product) return;
-    const previous = document.title;
-    document.title = `${product.name} | ${APP_NAME}`;
-    return () => {
-      document.title = previous;
-    };
-  }, [product]);
+  useDocumentTitle(product?.name);
 
   const requireAuth = useCallback((): boolean => {
     if (isAuthenticated) return true;
