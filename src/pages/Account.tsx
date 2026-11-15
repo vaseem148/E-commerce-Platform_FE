@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Lock, MapPin, SlidersHorizontal, UserRound } from 'lucide-react';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useAuthStore } from '@/store/auth';
 import { Skeleton, Tabs } from '@/components/ui';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -58,6 +59,7 @@ function AccountSkeleton() {
 }
 
 export function Account() {
+  useDocumentTitle('Your account');
   const [searchParams, setSearchParams] = useSearchParams();
   const user = useAuthStore((state) => state.user);
   const reduce = useReducedMotion();

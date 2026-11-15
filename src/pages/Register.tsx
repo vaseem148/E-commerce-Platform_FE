@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { AlertTriangle, Mail, UserPlus, UserRound } from 'lucide-react';
 import { getErrorMessage } from '@/lib/api';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useAuthStore } from '@/store/auth';
 import { Button, Input } from '@/components/ui';
 import { AuthLayout } from '@/components/account/AuthLayout';
@@ -28,6 +29,7 @@ function safeRedirect(value: string | null): string | null {
 }
 
 export function Register() {
+  useDocumentTitle('Create your account');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 

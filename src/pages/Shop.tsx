@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PackageSearch } from 'lucide-react';
 import { Button, EmptyState, Pagination } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { FilterSidebar } from '@/components/shop/FilterSidebar';
@@ -172,6 +173,7 @@ export function Shop() {
   }, [activeCategory, categorySlug]);
 
   const title = activeCategory?.name ?? (categorySlug ? categorySlug : 'All products');
+  useDocumentTitle(title);
   const description =
     activeCategory?.description ??
     `Every product in the ${APP_NAME} catalogue, with filters for category, brand, price, rating and availability.`;

@@ -12,6 +12,7 @@ import {
   Undo2,
 } from 'lucide-react';
 import { Button, Card, CardBody, EmptyState, Modal, Skeleton } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { ImageWithFallback } from '@/components/common/ImageWithFallback';
@@ -231,6 +232,7 @@ function FeaturedStrip() {
 /* ------------------------------------------------------------------ */
 
 export function Cart() {
+  useDocumentTitle('Your cart');
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const { data: cart, isLoading, isError, error, refetch } = useCart();
 

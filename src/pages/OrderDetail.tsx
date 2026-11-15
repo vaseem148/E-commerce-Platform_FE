@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { formatDateTime, formatPrice } from '@/lib/format';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PAYMENT_METHOD_MAP, PAYMENT_STATUS_LABELS } from '@/lib/constants';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
 import {
@@ -120,6 +121,7 @@ export function OrderDetail() {
 
   const query = useOrder(orderNumber);
   const order = query.data;
+  useDocumentTitle(order ? `Order ${order.order_number}` : 'Order details');
 
   const [cancelOpen, setCancelOpen] = useState(false);
 

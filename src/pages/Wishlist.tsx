@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { ArrowRight, Heart, HeartOff, ShoppingBag, ShoppingCart } from 'lucide-react';
 import { Badge, Button, EmptyState, IconButton, PriceTag, Rating, Skeleton } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { ImageWithFallback } from '@/components/common/ImageWithFallback';
@@ -221,6 +222,7 @@ function WishlistSkeleton() {
 /* ------------------------------------------------------------------ */
 
 export function Wishlist() {
+  useDocumentTitle('Your wishlist');
   const { data, isLoading, isError, error, refetch } = useWishlist();
   const toggleWishlist = useToggleWishlist();
   const { moveOne, moveAll } = useMoveToCart();

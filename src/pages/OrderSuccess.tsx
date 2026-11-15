@@ -22,6 +22,7 @@ import {
   Skeleton,
   StatusPill,
 } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { ErrorState } from '@/components/common/ErrorState';
 import { ImageWithFallback } from '@/components/common/ImageWithFallback';
 import { AddressCard } from '@/components/checkout/AddressCard';
@@ -150,6 +151,7 @@ function OrderSuccessSkeleton() {
 /* ------------------------------------------------------------------ */
 
 export function OrderSuccess() {
+  useDocumentTitle('Order placed');
   const { orderNumber } = useParams<{ orderNumber: string }>();
   const reduceMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);

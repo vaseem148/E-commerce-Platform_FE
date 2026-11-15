@@ -23,6 +23,7 @@ import {
   Skeleton,
   Textarea,
 } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { ImageWithFallback } from '@/components/common/ImageWithFallback';
@@ -87,6 +88,7 @@ function StepAlert({ message }: { message: string }) {
 }
 
 export function Checkout() {
+  useDocumentTitle('Checkout');
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const reduceMotion = useReducedMotion();

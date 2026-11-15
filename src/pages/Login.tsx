@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { AlertTriangle, LogIn, Mail, ShieldCheck, Sparkles, UserRound } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { getErrorMessage } from '@/lib/api';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { DEMO_CREDENTIALS } from '@/lib/constants';
 import { useAuthStore } from '@/store/auth';
 import { Button, Card, CardBody, Input } from '@/components/ui';
@@ -52,6 +53,7 @@ function safeRedirect(value: string | null): string | null {
 }
 
 export function Login() {
+  useDocumentTitle('Sign in');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 

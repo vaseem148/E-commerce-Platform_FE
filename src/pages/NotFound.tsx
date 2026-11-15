@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Compass, Home, Search, ShoppingBag } from 'lucide-react';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useUIStore } from '@/store/ui';
 import { Button, Card, CardBody } from '@/components/ui';
 
@@ -12,6 +13,7 @@ const SUGGESTIONS = [
 ];
 
 export function NotFound() {
+  useDocumentTitle('Page not found');
   const navigate = useNavigate();
   const reduce = useReducedMotion();
   const setSearchOpen = useUIStore((state) => state.setSearchOpen);

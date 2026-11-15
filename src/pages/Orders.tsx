@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { PackageOpen, ShoppingBag } from 'lucide-react';
 import { PAGE_SIZE } from '@/lib/constants';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
 import { Button, EmptyState, Pagination, Tabs } from '@/components/ui';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -44,6 +45,7 @@ const EMPTY_COPY: Record<string, { title: string; description: string }> = {
 };
 
 export function Orders() {
+  useDocumentTitle('Your orders');
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const reduce = useReducedMotion();
