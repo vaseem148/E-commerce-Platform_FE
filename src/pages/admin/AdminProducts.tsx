@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { PackageSearch, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { Button, EmptyState, IconButton, Select } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { ImageWithFallback } from '@/components/common/ImageWithFallback';
@@ -50,6 +51,7 @@ function adminProductsKey(params: ProductQueryParams) {
 
 /** Catalog management: search, filter, edit and remove products. */
 export default function AdminProducts() {
+  useDocumentTitle('Manage products');
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const reduce = useReducedMotion();

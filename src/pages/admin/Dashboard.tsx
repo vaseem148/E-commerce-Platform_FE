@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { ErrorState } from '@/components/common/ErrorState';
 import { formatNumber } from '@/lib/format';
 import { buildQuery, cn } from '@/lib/utils';
@@ -35,6 +36,7 @@ function useAdminStats(days: number) {
  * every panel re-rendering against the same slice of time.
  */
 export default function Dashboard() {
+  useDocumentTitle('Admin dashboard');
   const [days, setDays] = useState<number>(DEFAULT_RANGE);
 
   const { data: stats, isPending, isError, error, isFetching, isPlaceholderData, refetch } =

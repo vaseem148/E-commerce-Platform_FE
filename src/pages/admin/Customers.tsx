@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { ShieldCheck, UserSearch } from 'lucide-react';
 import { Badge, Button, EmptyState } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import {
@@ -29,6 +30,7 @@ import type { AdminCustomer, Paginated } from '@/types';
 
 /** Customer directory with lifetime value metrics and an order history drawer. */
 export default function Customers() {
+  useDocumentTitle('Customers');
   const reduce = useReducedMotion();
 
   const [searchInput, setSearchInput] = useState('');

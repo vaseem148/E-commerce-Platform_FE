@@ -22,6 +22,7 @@ import {
   Skeleton,
   StatusPill,
 } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { ImageWithFallback } from '@/components/common/ImageWithFallback';
@@ -120,6 +121,7 @@ function TotalsRow({ label, value, emphasis = false, tone = 'default' }: TotalsR
 /** Full operational view of a single order, including the status control. */
 export default function AdminOrderDetail() {
   const { orderNumber } = useParams<{ orderNumber: string }>();
+  useDocumentTitle(orderNumber ? `Order ${orderNumber}` : 'Order');
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const reduce = useReducedMotion();

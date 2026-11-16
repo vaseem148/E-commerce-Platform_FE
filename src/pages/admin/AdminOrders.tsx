@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { ChevronRight, Receipt } from 'lucide-react';
 import { Button, EmptyState, StatusPill, Tabs, type TabItem } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import {
@@ -51,6 +52,7 @@ function itemCount(order: Order): number {
 
 /** Order operations: filter by lifecycle stage and move orders forward. */
 export default function AdminOrders() {
+  useDocumentTitle('Manage orders');
   const queryClient = useQueryClient();
   const reduce = useReducedMotion();
 

@@ -18,6 +18,7 @@ import {
   Switch,
   Textarea,
 } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { ImageUrlEditor } from '@/components/admin/manage/ImageUrlEditor';
@@ -204,6 +205,7 @@ export default function ProductForm() {
 
   const productId = id ? Number(id) : null;
   const isEdit = productId !== null && Number.isFinite(productId);
+  useDocumentTitle(isEdit ? 'Edit product' : 'New product');
 
   const [form, setForm] = useState<FormState>(() =>
     isEdit

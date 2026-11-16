@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { Pencil, Plus, TicketPercent, Trash2 } from 'lucide-react';
 import { Badge, Button, EmptyState, IconButton, Switch } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import {
@@ -46,6 +47,7 @@ function CouponStatus({ coupon }: { coupon: Coupon }) {
 
 /** Discount codes: create, edit, enable, disable and delete. */
 export default function Coupons() {
+  useDocumentTitle('Coupons');
   const queryClient = useQueryClient();
   const reduce = useReducedMotion();
 
