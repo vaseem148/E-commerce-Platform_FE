@@ -195,6 +195,7 @@ The backend's own `start.ps1` / `start.sh` do all of the above in one command.
 | `npm run build` | Type-checks with `tsc -b`, then emits a production bundle to `dist/` |
 | `npm run preview` | Serves the built `dist/` locally |
 | `npm run typecheck` | `tsc --noEmit` — types only, no output |
+| `npm test` | Runs the Vitest unit tests once (`npx vitest` to watch) |
 
 ---
 
@@ -290,7 +291,7 @@ Charts are the one exception: Recharts needs literal colour strings, so `CHART_C
 ```
 src/
 ├── App.tsx                  route table; every page is lazy-imported
-├── main.tsx                 React root, QueryClient, Router, Toaster
+├── main.tsx                 React root, providers, Router, Toaster
 ├── index.css                design tokens (light + dark) and base layer
 │
 ├── types/index.ts           every API model as a TypeScript interface
@@ -298,7 +299,8 @@ src/
 ├── lib/
 │   ├── api.ts               Axios instance, interceptors, getErrorMessage()
 │   ├── constants.ts         order statuses, payment methods, pricing rules, chart colours
-│   ├── format.ts            formatPrice, formatDate, formatRelative, formatCompact, …
+│   ├── format.ts            formatPrice, formatDate, parseApiDate, formatRelative, …
+│   ├── queryClient.ts       React Query client and its retry policy
 │   └── utils.ts             cn, buildQuery, seedImage, readStorage, IMAGE_FALLBACK, …
 │
 ├── hooks/
@@ -306,6 +308,7 @@ src/
 │   ├── useCart.ts           cart read + every mutation (+ query keys)
 │   ├── useWishlist.ts       wishlist read, ids, toggle
 │   ├── useDebounce.ts       value debouncing
+│   ├── useDocumentTitle.ts  per-page browser tab title
 │   ├── useMediaQuery.ts     useIsMobile / useIsDesktop / useReducedMotion
 │   └── useTheme.ts          theme bootstrapping
 │
@@ -315,7 +318,7 @@ src/
 │
 ├── components/
 │   ├── ui/                  the design-system primitives (see inventory)
-│   ├── common/              PageHeader, SectionHeading, ErrorState, LoadingScreen, ImageWithFallback
+│   ├── common/              PageHeader, SectionHeading, ErrorState, ErrorBoundary, LoadingScreen, ImageWithFallback
 │   ├── layout/              Layout, AdminLayout, Navbar, Footer, CartDrawer, SearchDialog, route guards
 │   ├── home/                landing-page sections
 │   ├── shop/                filters, toolbar, product grid and skeletons
@@ -464,6 +467,9 @@ These are enforced throughout the codebase:
 7. **Motion.** Framer Motion entrances (fade + ~12px rise, 0.05s stagger), always gated on `useReducedMotion()`.
 8. **Images.** `ImageWithFallback`, or `<img loading="lazy">` with an `onError` fallback to `IMAGE_FALLBACK`.
 9. **Default exports on pages**, because `App.tsx` lazy-imports them by path.
+10. **API dates through `parseApiDate()`** or a `format*` helper. The API sends UTC without an offset, which `new Date()` reads as local time.
+11. **A tab title on every page**, set with `useDocumentTitle()`.
+12. **Tests sit next to the code** as `*.test.ts`.
 
 ---
 
